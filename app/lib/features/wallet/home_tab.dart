@@ -113,7 +113,7 @@ class _HomeTabState extends State<HomeTab> {
         customBorder: const CircleBorder(),
         child: Container(
           height: 44, width: 44,
-          decoration: const BoxDecoration(color: LumoraColors.mintStrong, shape: BoxShape.circle),
+          decoration: BoxDecoration(color: context.c.mintStrong, shape: BoxShape.circle),
           child: Icon(icon, color: LumoraColors.primary),
         ),
       );
@@ -122,9 +122,9 @@ class _HomeTabState extends State<HomeTab> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topLeft, end: Alignment.bottomRight,
-            colors: [Colors.white, LumoraColors.mintStrong],
+            colors: [context.c.surface, context.c.mintStrong],
           ),
           boxShadow: [BoxShadow(color: LumoraColors.primary.withOpacity(0.18), blurRadius: 24, offset: const Offset(0, 10))],
         ),
@@ -134,16 +134,16 @@ class _HomeTabState extends State<HomeTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Total balance', style: TextStyle(color: LumoraColors.muted)),
+                  Text('Total balance', style: TextStyle(color: context.c.muted)),
                   const SizedBox(height: 6),
                   Text(_hidden ? '₦ ••••••' : formatKobo(kobo),
-                      style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: LumoraColors.text)),
+                      style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: context.c.text)),
                 ],
               ),
             ),
             IconButton(
               onPressed: () => setState(() => _hidden = !_hidden),
-              icon: Icon(_hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: LumoraColors.muted),
+              icon: Icon(_hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: context.c.muted),
             ),
           ],
         ),
@@ -155,14 +155,14 @@ class _HomeTabState extends State<HomeTab> {
         child: Container(
           padding: const EdgeInsets.all(14),
           margin: const EdgeInsets.only(bottom: 4),
-          decoration: BoxDecoration(color: LumoraColors.mint, borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: LumoraColors.mintStrong)),
-          child: const Row(
+          decoration: BoxDecoration(color: context.c.mint, borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: context.c.mintStrong)),
+          child: Row(
             children: [
-              Icon(Icons.account_balance, color: LumoraColors.brand),
+              Icon(Icons.account_balance, color: context.c.brand),
               SizedBox(width: 12),
               Expanded(child: Text('Get your account number to start receiving money', style: TextStyle(fontWeight: FontWeight.w600))),
-              Icon(Icons.chevron_right, color: LumoraColors.brand),
+              Icon(Icons.chevron_right, color: context.c.brand),
             ],
           ),
         ),
@@ -176,15 +176,15 @@ class _HomeTabState extends State<HomeTab> {
             margin: const EdgeInsets.symmetric(horizontal: 4),
             padding: const EdgeInsets.symmetric(vertical: 14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.c.surface,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: LumoraColors.mintStrong),
+              border: Border.all(color: context.c.mintStrong),
             ),
             child: Column(
               children: [
                 CircleAvatar(
                   radius: 22,
-                  backgroundColor: LumoraColors.mintStrong,
+                  backgroundColor: context.c.mintStrong,
                   child: Icon(icon, color: LumoraColors.primary),
                 ),
                 const SizedBox(height: 8),

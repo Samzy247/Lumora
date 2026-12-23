@@ -21,8 +21,31 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+
+# App icon (generated into the Android project during the CI build)
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+
+# System splash (shown for a moment before our animated splash takes over)
+flutter_native_splash:
+  color: "#F6F9F7"
+  image: assets/icon/splash_logo.png
+  color_dark: "#0E1512"
+  image_dark: assets/icon/splash_logo.png
+  android_12:
+    color: "#F6F9F7"
+    image: assets/icon/splash_logo.png
+    color_dark: "#0E1512"
+    image_dark: assets/icon/splash_logo.png
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/icon/

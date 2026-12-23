@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/prefs.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../../services/api.dart';
@@ -52,10 +53,10 @@ class _ProfileTabState extends State<ProfileTab> {
             Center(
               child: CircleAvatar(
                 radius: 38,
-                backgroundColor: LumoraColors.mintStrong,
+                backgroundColor: context.c.mintStrong,
                 child: Text(
                   ((u['fullName'] as String?) ?? '?').trim().isEmpty ? '?' : (u['fullName'] as String).trim()[0].toUpperCase(),
-                  style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: LumoraColors.brand),
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: context.c.brand),
                 ),
               ),
             ),
@@ -65,6 +66,22 @@ class _ProfileTabState extends State<ProfileTab> {
             _row(Icons.phone_outlined, 'Phone', u['phone'] ?? ''),
             _row(Icons.mail_outline, 'Email', u['email'] ?? ''),
             const Divider(height: 32),
+            Text('Appearance', style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 8),
+            ValueListenableBuilder<ThemeMode>(
+              valueListenable: Prefs.instance.themeMode,
+              builder: (context, mode, _) => SegmentedButton<ThemeMode>(
+                showSelectedIcon: false,
+                segments: const [
+                  ButtonSegment(value: ThemeMode.system, label: Text('System')),
+                  ButtonSegment(value: ThemeMode.light, label: Text('Light')),
+                  ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+                ],
+                selected: {mode},
+                onSelectionChanged: (s) => Prefs.instance.setThemeMode(s.first),
+              ),
+            ),
+            const SizedBox(height: 12),
             if (_bioAvailable)
               SwitchListTile(
                 value: _bio,
@@ -75,7 +92,7 @@ class _ProfileTabState extends State<ProfileTab> {
               ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.lock_outline, color: LumoraColors.brand),
+              leading: Icon(Icons.lock_outline, color: context.c.brand),
               title: const Text('Lock app now'),
               onTap: AppLock.instance.lock,
             ),
@@ -96,7 +113,7 @@ class _ProfileTabState extends State<ProfileTab> {
 
   Widget _row(IconData icon, String label, String value) => ListTile(
         contentPadding: EdgeInsets.zero,
-        leading: Icon(icon, color: LumoraColors.brand),
+        leading: Icon(icon, color: context.c.brand),
         title: Text(label, style: Theme.of(context).textTheme.bodySmall),
         subtitle: Text(value, style: Theme.of(context).textTheme.bodyMedium),
       );

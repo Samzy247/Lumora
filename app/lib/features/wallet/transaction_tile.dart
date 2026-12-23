@@ -17,12 +17,12 @@ class TransactionTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: LumoraColors.mint.withOpacity(0.7), borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: context.c.mint.withOpacity(0.7), borderRadius: BorderRadius.circular(16)),
       child: Row(
         children: [
           CircleAvatar(
-            backgroundColor: LumoraColors.mintStrong,
-            child: Icon(credit ? Icons.arrow_downward : Icons.arrow_upward, color: LumoraColors.brand, size: 20),
+            backgroundColor: context.c.mintStrong,
+            child: Icon(credit ? Icons.arrow_downward : Icons.arrow_upward, color: context.c.brand, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -38,7 +38,7 @@ class TransactionTile extends StatelessWidget {
             ),
           ),
           Text('${credit ? '+' : '-'}${formatKobo(data['amountKobo'] ?? 0)}',
-              style: TextStyle(fontWeight: FontWeight.w700, color: credit ? LumoraColors.primary : LumoraColors.text)),
+              style: TextStyle(fontWeight: FontWeight.w700, color: credit ? LumoraColors.primary : context.c.text)),
         ],
       ),
     );

@@ -42,7 +42,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               await AppLock.instance.reset();
               await FirebaseAuth.instance.signOut();
             },
-            child: const Text('Cancel', style: TextStyle(color: LumoraColors.muted)),
+            child: Text('Cancel', style: TextStyle(color: context.c.muted)),
           )
         ],
       ),

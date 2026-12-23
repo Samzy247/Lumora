@@ -57,7 +57,7 @@ class _LockScreenState extends State<LockScreen> {
           child: Column(
             children: [
               const SizedBox(height: 40),
-              Image.asset('assets/images/logo_mark.png', height: 56),
+              Image.asset('assets/images/logo_mark_t.png', height: 56),
               const SizedBox(height: 20),
               Text('Welcome back, ${widget.firstName}', style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 6),
@@ -73,7 +73,7 @@ class _LockScreenState extends State<LockScreen> {
                   await AppLock.instance.reset();
                   await FirebaseAuth.instance.signOut();
                 },
-                child: const Text('Not you? Sign out', style: TextStyle(color: LumoraColors.muted)),
+                child: Text('Not you? Sign out', style: TextStyle(color: context.c.muted)),
               ),
             ],
           ),

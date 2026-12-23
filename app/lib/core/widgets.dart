@@ -10,8 +10,8 @@ void showMessage(BuildContext context, String text, {bool error = false}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
-      content: Text(text),
-      backgroundColor: error ? LumoraColors.error : LumoraColors.brand,
+      content: Text(text, style: const TextStyle(color: Colors.white)),
+      backgroundColor: error ? LumoraColors.error : LumoraColors.brandDark,
       behavior: SnackBarBehavior.floating,
     ));
 }
@@ -41,14 +41,14 @@ class LumoraLogo extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset('assets/images/logo_mark.png', height: height),
+          Image.asset('assets/images/logo_mark_t.png', height: height),
           SizedBox(width: height * 0.22),
           Text('LUMORA',
               style: TextStyle(
                   fontSize: height * 0.5,
                   letterSpacing: height * 0.06,
                   fontWeight: FontWeight.w600,
-                  color: LumoraColors.brand)),
+                  color: context.c.brand)),
         ],
       );
 }
@@ -83,6 +83,7 @@ class PinPadState extends State<PinPad> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.c;
     Widget key(String d) => Expanded(
           child: InkWell(
             borderRadius: BorderRadius.circular(40),
@@ -90,7 +91,7 @@ class PinPadState extends State<PinPad> {
             child: Container(
               height: 64,
               alignment: Alignment.center,
-              child: Text(d, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w500)),
+              child: Text(d, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w500, color: p.text)),
             ),
           ),
         );
@@ -101,7 +102,7 @@ class PinPadState extends State<PinPad> {
             child: Container(
               height: 64,
               alignment: Alignment.center,
-              child: f == null ? null : Icon(i, color: LumoraColors.brand, size: 28),
+              child: f == null ? null : Icon(i, color: p.brand, size: 28),
             ),
           ),
         );
@@ -119,7 +120,7 @@ class PinPadState extends State<PinPad> {
               height: 16, width: 16,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: i < _pin.length ? LumoraColors.primary : LumoraColors.mintStrong,
+                color: i < _pin.length ? LumoraColors.primary : p.mintStrong,
               ),
             ),
           ),

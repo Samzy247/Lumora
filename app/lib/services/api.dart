@@ -34,6 +34,9 @@ class Api {
 
   // ---- API server (PIN, Monnify) -----------------------------------------
   Future<Map<String, dynamic>> _call(String path, [Map<String, dynamic>? data]) async {
+    if (!apiBaseUrl.startsWith('https://') || apiBaseUrl.contains('YOUR-SERVICE')) {
+      throw ApiException('This build has no server address set (API_BASE_URL). Rebuild the app after setting it.');
+    }
     try {
       final token = await _auth.currentUser!.getIdToken();
       final res = await http
@@ -54,8 +57,10 @@ class Api {
       throw ApiException('The server is waking up. Wait a minute and try again.');
     } on SocketException {
       throw ApiException('No internet connection.');
-    } catch (_) {
-      throw ApiException('Network problem. Check your connection and try again.');
+    } on http.ClientException {
+      throw ApiException("Can't reach the server (${Uri.parse(apiBaseUrl).host}). Check your internet, then try again.");
+    } catch (e) {
+      throw ApiException('Something went wrong (${e.runtimeType}). Please try again.');
     }
   }
 

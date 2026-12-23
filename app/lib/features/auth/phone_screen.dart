@@ -90,7 +90,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
             children: [
               const LumoraLogo(height: 52),
               const SizedBox(height: 8),
-              const Text('Money in a new light', style: TextStyle(color: LumoraColors.muted)),
+              Text('Money in a new light', style: TextStyle(color: context.c.muted)),
               const SizedBox(height: 56),
               Text('Welcome', style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 8),

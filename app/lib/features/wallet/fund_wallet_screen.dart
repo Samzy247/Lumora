@@ -101,23 +101,23 @@ class _FundWalletScreenState extends State<FundWalletScreen> {
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft, end: Alignment.bottomRight,
-                colors: [LumoraColors.mint, LumoraColors.mintStrong],
+                colors: [context.c.mint, context.c.mintStrong],
               ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(a['bankName'] ?? '', style: const TextStyle(color: LumoraColors.muted)),
+                Text(a['bankName'] ?? '', style: TextStyle(color: context.c.muted)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
                     Text(a['accountNumber'] ?? '',
-                        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 2, color: LumoraColors.brand)),
+                        style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 2, color: context.c.brand)),
                     const Spacer(),
                     IconButton(
-                      icon: const Icon(Icons.copy, color: LumoraColors.brand),
+                      icon: Icon(Icons.copy, color: context.c.brand),
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: a['accountNumber'] ?? ''));
                         showMessage(context, 'Account number copied.');

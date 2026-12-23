@@ -24,6 +24,12 @@ jobs:
       - name: Generate Android project
         working-directory: app
         run: flutter create --org com.lumora --project-name lumora --platforms=android .
+      - name: Install packages and generate icon + splash
+        working-directory: app
+        run: |
+          flutter pub get
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
       - name: Patch Android project
         working-directory: app
         run: |
@@ -35,12 +41,11 @@ jobs:
           printf '%s\n\nimport io.flutter.embedding.android.FlutterFragmentActivity\n\nclass MainActivity : FlutterFragmentActivity()\n' "$PKG" > "$F"
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>\n    <application#' "$M"
-          sed -i 's#parent="@android:style/Theme.Light.NoTitleBar"#parent="Theme.AppCompat.Light.NoActionBar"#; s#parent="@android:style/Theme.Black.NoTitleBar"#parent="Theme.AppCompat.NoActionBar"#' android/app/src/main/res/values/styles.xml android/app/src/main/res/values-night/styles.xml
+          sed -i 's#android:label="[^"]*"#android:label="Lumora"#' "$M"
+          find android/app/src/main/res -name styles.xml -exec sed -i 's#parent="@android:style/Theme.Light.NoTitleBar"#parent="Theme.AppCompat.Light.NoActionBar"#; s#parent="@android:style/Theme.Black.NoTitleBar"#parent="Theme.AppCompat.NoActionBar"#' {} +
       - name: Build
         working-directory: app
-        run: |
-          flutter pub get
-          flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
+        run: flutter build apk --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL }}
       - uses: actions/upload-artifact@v4
         with:
           name: lumora-apk
