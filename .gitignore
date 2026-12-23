@@ -1,0 +1,8 @@
+debug.keystore
+keystore.b64
+*-firebase-adminsdk-*.json
+.firebase/
+node_modules/
+server/dist/
+.env*
+google-services.json
