@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 
 class _Ripple {
   _Ripple(this.pos) : born = DateTime.now().millisecondsSinceEpoch;
@@ -132,7 +133,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                             angle: (1 - logoIn.clamp(0.0, 1.0)) * -0.6,
                             child: Transform.scale(
                               scale: (0.2 + 0.8 * logoIn) * bump,
-                              child: Image.asset('assets/images/logo_mark_t.png', height: 112),
+                              child: const LogoPlate(size: 150),
                             ),
                           ),
                         ),

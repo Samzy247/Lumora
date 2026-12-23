@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/soft.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 
@@ -112,10 +113,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> with SingleTickerPr
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     height: 8,
                     width: i == _page ? 26 : 8,
-                    decoration: BoxDecoration(
-                      color: i == _page ? LumoraColors.primary : p.mintStrong,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
+                    decoration: i == _page
+                        ? BoxDecoration(
+                            gradient: const LinearGradient(colors: [LumoraColors.primaryLight, LumoraColors.primaryDeep]),
+                            borderRadius: BorderRadius.circular(8),
+                            boxShadow: [BoxShadow(color: LumoraColors.primary.withOpacity(0.5), blurRadius: 8)],
+                          )
+                        : insetDecoration(p, radius: 8),
                   ),
               ],
             ),
@@ -150,18 +154,17 @@ class _SlideView extends StatelessWidget {
         final f = float.value * 2 * math.pi;
 
         Widget chip(IconData icon, Offset at, double phase) => Positioned(
-              left: 130 + at.dx - 24,
-              top: 130 + at.dy - 24 + math.sin(f + phase) * 7,
-              child: Container(
-                height: 48,
-                width: 48,
-                decoration: BoxDecoration(
-                  color: p.surface,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: p.border),
-                  boxShadow: [BoxShadow(color: LumoraColors.primary.withOpacity(0.16), blurRadius: 14, offset: const Offset(0, 6))],
+              left: 130 + at.dx - 25,
+              top: 130 + at.dy - 25 + math.sin(f + phase) * 7,
+              child: SizedBox(
+                height: 50,
+                width: 50,
+                child: SoftBox(
+                  circle: true,
+                  depth: 5,
+                  padding: EdgeInsets.zero,
+                  child: Center(child: Icon(icon, color: p.brand, size: 22)),
                 ),
-                child: Icon(icon, color: p.brand, size: 22),
               ),
             );
 
@@ -179,23 +182,27 @@ class _SlideView extends StatelessWidget {
                     width: 260,
                     child: Stack(
                       children: [
-                        Positioned.fill(
-                          child: Container(
-                            margin: const EdgeInsets.all(26),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [p.mint, p.mintStrong],
+                        Center(
+                          child: SoftBox(
+                            circle: true,
+                            depth: 14,
+                            padding: const EdgeInsets.all(22),
+                            child: SoftBox(
+                              circle: true,
+                              inset: true,
+                              padding: const EdgeInsets.all(30),
+                              child: Transform.translate(
+                                offset: Offset(0, math.sin(f) * 4),
+                                child: ShaderMask(
+                                  shaderCallback: (r) => const LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [LumoraColors.primaryLight, LumoraColors.primaryDeep],
+                                  ).createShader(r),
+                                  child: Icon(slide.icon, size: 78, color: Colors.white),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        Center(
-                          child: Transform.translate(
-                            offset: Offset(0, math.sin(f) * 5),
-                            child: Icon(slide.icon, size: 92, color: LumoraColors.primary),
                           ),
                         ),
                         chip(slide.chips[0], const Offset(-92, -64), 0),

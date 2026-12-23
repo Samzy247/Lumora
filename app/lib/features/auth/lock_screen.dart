@@ -57,7 +57,7 @@ class _LockScreenState extends State<LockScreen> {
           child: Column(
             children: [
               const SizedBox(height: 40),
-              Image.asset('assets/images/logo_mark_t.png', height: 56),
+              const LogoPlate(size: 92),
               const SizedBox(height: 20),
               Text('Welcome back, ${widget.firstName}', style: Theme.of(context).textTheme.headlineMedium),
               const SizedBox(height: 6),
